@@ -6,7 +6,7 @@ const el=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className
 document.title='لعبة تعليمية | معهد الفنون الجميلة للبنين';
 const home=$('#view-home'),hero=$('.hero',home||document);
 if(home&&hero&&!$('.institution-banner',home)){
- const banner=el('div','institution-banner',`<span class="institution-directorate">مديرية تربية ديالى</span><h1>لعبة تعليمية لطلبة<br><strong>معهد الفنون الجميلة للبنين</strong></h1><p>تعلّم المهارات الفنية والتربوية من خلال التدريب والألعاب والتحديات التفاعلية.</p>`);
+ const banner=el('div','institution-banner',`<h1>لعبة تعليمية لطلبة<br><strong>معهد الفنون الجميلة للبنين</strong></h1><span class="institution-directorate">مديرية تربية ديالى</span><p>تعلّم المهارات الفنية والتربوية من خلال التدريب والألعاب والتحديات التفاعلية.</p>`);
  hero.before(banner);
  const h=$('.hero-copy h1',hero);if(h)h.innerHTML='تعلّم، تدرّب، وأبدع<br><em>خطوة بعد خطوة</em>';
  const p=$('.hero-copy p',hero);if(p)p.textContent='اختر إحدى المهارات الثلاث، وابدأ بالتعلّم من خلال أنشطة عملية واختبارات قصيرة.';
