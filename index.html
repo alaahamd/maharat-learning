@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>مختبر المهارات التعليمية</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f7fb;color:#172554;font-family:Tahoma,Arial,sans-serif}
+    main{max-width:520px;margin:24px;padding:32px;border-radius:24px;background:white;box-shadow:0 12px 40px #17255418;text-align:center}
+    h1{margin:0 0 12px}p{line-height:1.9;color:#526078}
+    .spinner{width:32px;height:32px;margin:24px auto;border:4px solid #dbe5f2;border-top-color:#315b9b;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <main><h1>مختبر المهارات التعليمية</h1><p id="status">جارٍ تجهيز بيئة التعلّم...</p><div class="spinner"></div></main>
+  <script>
+  (async () => {
+    const decode = async (path) => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('تعذّر تحميل ' + path);
+      const b64 = (await response.text()).trim();
+      const binary = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(stream).text();
+    };
+    try {
+      const [html, css, js] = await Promise.all([
+        decode('page.html.gz.b64'), decode('styles.css.gz.b64'), decode('app.js.gz.b64')
+      ]);
+      document.open();
+      document.write(html);
+      document.close();
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      const script = document.createElement('script');
+      script.textContent = js;
+      document.body.appendChild(script);
+    } catch (error) {
+      document.querySelector('main').innerHTML =
+        '<h1>تعذّر تحميل الموقع</h1><p>' + String(error.message || error) +
+        '</p><p>تأكد من تفعيل GitHub Pages واستخدام متصفح حديث، ثم أعد تحميل الصفحة.</p>';
+    }
+  })();
+  </script>
+</body>
+</html>
