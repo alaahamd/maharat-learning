@@ -1,5 +1,5 @@
 .institution-banner{max-width:1100px;margin:28px auto 12px;padding:34px 24px 30px;text-align:center;border:1px solid #dce6f5;border-radius:26px;background:linear-gradient(135deg,#f6f9ff 0%,#fff 52%,#eef5ff 100%);box-shadow:0 14px 38px rgba(30,58,110,.08)}
-.institution-directorate{display:inline-flex;align-items:center;justify-content:center;padding:7px 18px;border-radius:999px;background:#e8effb;color:#244a80;font-weight:800;font-size:15px;margin-bottom:14px}
+.institution-directorate{display:inline-flex;align-items:center;justify-content:center;padding:7px 18px;border-radius:999px;background:#e8effb;color:#244a80;font-weight:800;font-size:15px;margin:8px 0 14px}
 .institution-banner h1{font-size:clamp(27px,4vw,43px);line-height:1.55;margin:0 auto 8px;color:#182d50;font-weight:900}
 .institution-banner h1 strong{color:#245a9c}.institution-banner p{margin:0 auto;max-width:750px;color:#586a84;font-size:16px;line-height:1.9}
 .institution-banner+.hero{margin-top:16px}.hero-copy h1{font-size:clamp(25px,3vw,36px)}
