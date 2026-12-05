@@ -38,6 +38,16 @@
       const script = document.createElement('script');
       script.textContent = js;
       document.body.appendChild(script);
+      const [extraCss, extraJs] = await Promise.all([
+        fetch('enhancements.css').then(r => { if (!r.ok) throw new Error('تعذّر تحميل تنسيقات التطوير'); return r.text(); }),
+        fetch('enhancements.js').then(r => { if (!r.ok) throw new Error('تعذّر تحميل إضافات الموقع'); return r.text(); })
+      ]);
+      const extraStyle = document.createElement('style');
+      extraStyle.textContent = extraCss;
+      document.head.appendChild(extraStyle);
+      const extraScript = document.createElement('script');
+      extraScript.textContent = extraJs;
+      document.body.appendChild(extraScript);
     } catch (error) {
       document.querySelector('main').innerHTML =
         '<h1>تعذّر تحميل الموقع</h1><p>' + String(error.message || error) +
