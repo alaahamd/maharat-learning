@@ -48,6 +48,16 @@
       const extraScript = document.createElement('script');
       extraScript.textContent = extraJs;
       document.body.appendChild(extraScript);
+      const [faceCss, faceJs] = await Promise.all([
+        fetch('face-redesign.css').then(r => { if (!r.ok) throw new Error('تعذّر تحميل تنسيق قسم الرسم'); return r.text(); }),
+        fetch('face-redesign.js').then(r => { if (!r.ok) throw new Error('تعذّر تحميل درس رسم الوجه'); return r.text(); })
+      ]);
+      const faceStyle = document.createElement('style');
+      faceStyle.textContent = faceCss;
+      document.head.appendChild(faceStyle);
+      const faceScript = document.createElement('script');
+      faceScript.textContent = faceJs;
+      document.body.appendChild(faceScript);
     } catch (error) {
       document.querySelector('main').innerHTML =
         '<h1>تعذّر تحميل الموقع</h1><p>' + String(error.message || error) +
